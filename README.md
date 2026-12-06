@@ -7,6 +7,7 @@ PharmaSee is a counter assistant for Swiss pharmacists. It tells, for one person
 Built by team **DeepSleep** at **START Hack League Zürich 2026** (4 to 6 December 2026) for the GSK case *"The Trusted Vaccine Navigator"*.
 
 - Live app: https://pharmasee.sidahmedbouamama.workers.dev
+- Demo video: https://www.youtube.com/watch?v=F4pZjyZXu0U
 - Technical defense (why each choice, with the measurements): [`defense/defense.pdf`](defense/defense.pdf)
 - Decision log (41 entries, every number we quote): [`DECISIONS.md`](DECISIONS.md)
 - Case, judging criteria and acceptance tests: [`CASE.md`](CASE.md)
