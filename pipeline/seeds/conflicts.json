@@ -1,0 +1,186 @@
+[
+  {
+    "id": "C-rsv-adult-age-bands",
+    "type": "document_vs_document",
+    "severity": "medium",
+    "canton": null,
+    "vaccine": "rsv",
+    "values": [
+      {
+        "sourceId": "D01",
+        "field": "RSV adults: who is recommended",
+        "value": "Risikopersonen im Alter 60–74 Jahre und für alle Personen ab Alter 75 Jahre",
+        "citation": {
+          "page": 1,
+          "section": null,
+          "quote": "wird die Impfempfehlung gegen RSV für Risikopersonen im Alter 60–74 Jahre und für alle Personen ab Alter 75 Jahre nicht in den Impfplan 2026 aufgenommen und weiterhin separat vom Impfplan publiziert"
+        }
+      },
+      {
+        "sourceId": "D05",
+        "field": "RSV adults: who is recommended",
+        "value": "alle Personen ab 75 Jahren",
+        "citation": {
+          "page": 6,
+          "section": null,
+          "quote": "Als ergänzende Impfung für alle Personen ab 75 Jahren."
+        }
+      },
+      {
+        "sourceId": "D05",
+        "field": "RSV adults: who is recommended",
+        "value": "Personen zwischen 65 und 74 Jahren mit einem hohen Risiko",
+        "citation": {
+          "page": 6,
+          "section": null,
+          "quote": "Als Risikogruppenimpfung für Personen zwischen 65 und 74 Jahren mit einem hohen Risiko für eine schwere RSV-Erkrankung."
+        }
+      },
+      {
+        "sourceId": "D05",
+        "field": "RSV adults: who is recommended",
+        "value": "im Alter von 18 bis 64 Jahren mit einem sehr hohen Risiko",
+        "citation": {
+          "page": 6,
+          "section": null,
+          "quote": "Als Risikogruppenimpfung für Patientinnen und Patienten im Alter von 18 bis 64 Jahren mit einem sehr hohen Risiko für eine schwere RSV-Erkrankung."
+        }
+      }
+    ],
+    "policy": "newer_document_prevails",
+    "resolution": "D05 age bands: all persons from 75; 65-74 with high risk; 18-64 with very high risk",
+    "resolutionRule": "D01 p1 says the adult RSV recommendation is published separately from the vaccination plan; D05 (published 29.09.2026) is the dedicated, newer bulletin. Not the most-restrictive rule: TO CONFIRM with the mentors (CASE.md, question 7).",
+    "whereToCheck": { "key": "check.official_document", "sourceId": "D05" },
+    "noteRaw": null,
+    "status": "open",
+    "attachToRows": null
+  },
+  {
+    "id": "C-tetanus-after-injury-medical-order",
+    "type": "document_vs_document",
+    "severity": "high",
+    "canton": null,
+    "vaccine": "dtp_booster",
+    "values": [
+      {
+        "sourceId": "D02",
+        "field": "Tetanus prophylaxis after injury: medical order",
+        "value": "Tetanus-Prophylaxe bei Verletzungen",
+        "citation": {
+          "page": 4,
+          "section": "4.1",
+          "quote": "Tetanus-Prophylaxe bei Verletzungen: Auffrischimpfung gemäss klinischer Indikation"
+        }
+      },
+      {
+        "sourceId": "D02",
+        "field": "Tetanus prophylaxis after injury: medical order",
+        "value": "1 Dosis nach ärztlicher Anordnung",
+        "citation": {
+          "page": 4,
+          "section": "4.1",
+          "quote": "1 Dosis nach ärztlicher Anordnung"
+        }
+      },
+      {
+        "sourceId": "D03",
+        "field": "Tetanus prophylaxis after injury: medical order",
+        "value": "kann ohne ärztliche Anordnung von Apothekerinnen und Apotheker zulasten OKP durchgeführt werden",
+        "citation": {
+          "page": 4,
+          "section": "2.1",
+          "quote": "Ausnahme: Die Tetanus-Prophylaxe nach Verletzungen bei Personen mit vollständiger Grundimmunisierung kann ohne ärztliche Anordnung von Apothekerinnen und Apotheker zulasten OKP durchgeführt werden"
+        }
+      }
+    ],
+    "policy": "most_restrictive",
+    "resolution": "Medical order needed (D02 p4)",
+    "resolutionRule": "DECISIONS.md D5: same question answered differently by two official documents -> the most restrictive answer, both passages shown. TO CONFIRM with the mentors (CASE.md, question 6).",
+    "whereToCheck": { "key": "check.official_document", "sourceId": "D02" },
+    "noteRaw": null,
+    "status": "resolved_by_policy",
+    "attachToRows": null
+  },
+  {
+    "id": "C-covid-preferred-window",
+    "type": "document_vs_document",
+    "severity": "info",
+    "canton": null,
+    "vaccine": "covid19",
+    "values": [
+      {
+        "sourceId": "D01",
+        "field": "COVID-19: preferred period (persons from 65)",
+        "value": "idealerweise zwischen Mitte Oktober und Dezember",
+        "citation": {
+          "page": 16,
+          "section": "1.5 e",
+          "quote": "Die Impfung gegen Covid-19 wird jährlich im Herbst / Winter (idealerweise zwischen Mitte Oktober und Dezember) für alle Personen ab 65 Jahren als ergänzende Impfung empfohlen"
+        }
+      },
+      {
+        "sourceId": "D01",
+        "field": "COVID-19: preferred period (risk groups, schedule)",
+        "value": "idealerweise zwischen Mitte Oktober und Dezember",
+        "citation": {
+          "page": 30,
+          "section": "3.1 k",
+          "quote": "Impfung jährlich wiederholen, idealerweise zwischen Mitte Oktober und Dezember"
+        }
+      },
+      {
+        "sourceId": "D01",
+        "field": "COVID-19: preferred period (risk groups, introduction)",
+        "value": "idealerweise zwischen Oktober und Dezember",
+        "citation": {
+          "page": 29,
+          "section": "3.1 k",
+          "quote": "Die Impfung gegen Covid-19 wird folgenden Personen mit erhöhtem Komplikationsrisiko im Herbst / Winter (idealerweise zwischen Oktober und Dezember) empfohlen"
+        }
+      }
+    ],
+    "policy": "most_restrictive",
+    "resolution": "Mid-October to December (the narrower period, written on p16 and p30)",
+    "resolutionRule": "DECISIONS.md D5: same question, different wording inside one document -> the narrower period is used and both passages are shown.",
+    "whereToCheck": { "key": "check.official_document", "sourceId": "D01" },
+    "noteRaw": null,
+    "status": "resolved_by_policy",
+    "attachToRows": null
+  },
+  {
+    "id": "C-rsv-allowed-but-not-reimbursed",
+    "type": "allowed_but_not_reimbursed",
+    "severity": "info",
+    "canton": null,
+    "vaccine": "rsv",
+    "values": [
+      {
+        "sourceId": "D02",
+        "field": "RSV adults: OKP coverage",
+        "value": "Keine Kostenübernahme der RSV-Impfung für erwachsene Personen",
+        "citation": {
+          "page": 21,
+          "section": "4.20",
+          "quote": "Keine Kostenübernahme der RSV-Impfung für erwachsene Personen - unabhängig vom Alter und von Risikofaktoren - ausser für schwangere Personen in der 32 0/7–36 0/7 Schwangerschaftswoche"
+        }
+      },
+      {
+        "sourceId": "D05",
+        "field": "RSV adults: OKP coverage",
+        "value": "nicht vergütet sind die RSV-Impfungen für nicht-schwangere Personen",
+        "citation": {
+          "page": 11,
+          "section": "Vergütung",
+          "quote": "Hinweis: Per 2026 und bis auf weiteres nicht vergütet sind die RSV-Impfungen für nicht-schwangere Personen."
+        }
+      }
+    ],
+    "policy": "info_only",
+    "resolution": "Pharmacy may vaccinate where the cantonal row says Allowed; not covered by basic insurance for non-pregnant adults",
+    "resolutionRule": "Not a contradiction: permission (cantonal table) and reimbursement (D02) are two different questions (02_Cantonal_table.xlsx, sheet README, row 21). The card shows both.",
+    "whereToCheck": { "key": "check.official_document", "sourceId": "D02" },
+    "noteRaw": null,
+    "status": "resolved_by_policy",
+    "attachToRows": { "vaccine": "rsv", "code": "Y" }
+  }
+]

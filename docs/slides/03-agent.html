@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PharmaSee · 3 · Maintenance agent</title>
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<div class="frame">
+  <section class="slide">
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12.5 L9.5 18 L20 6" fill="none" stroke="#1F1E1C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>PharmaSee</span>
+      <span class="page">3 / 7</span>
+    </div>
+
+    <div class="head">
+      <h1>Maintenance agent</h1>
+      <p class="lede">The agent proposes; a human approves. Only an approved change becomes the reviewed knowledge base. Simulated run.</p>
+    </div>
+
+    <div class="status-bar">
+      <span class="tag stepno">Step 0 / 7</span>
+      <span class="status" data-captions='["Waiting for a source change. Right click to start the simulation.","A new source arrives: a cantonal text changes the NE minimum age for zoster. Simulated.","The agent reads it and measures the impact on one rule and one patient profile.","It edits a copy of the knowledge base and checks it: quote verbatim, schema strict, tests re-run.","The copy is deployed, tagged “not reviewed by humans”. The reviewed version is untouched.","A maintainer is pinged to approve the change.","Approved by a human: the tag is removed and the change is logged.","Feedback: a pharmacist reports a wrong canton row. The fix goes into the one rule, for everyone."]'></span>
+    </div>
+
+    <div class="agent-grid">
+
+      <!-- Column A: the knowledge base and the impact -->
+      <div class="col">
+        <section class="card">
+          <p class="card-title">Knowledge base<span>zoster, NE, pharmacy</span></p>
+          <div class="tree-mini">
+            <svg viewBox="0 0 400 140" role="img" aria-label="Zoster tree in Neuchâtel. Root: age 65 or more. Yes: pharmacy may vaccinate. No: doctor needed. Unknown: info missing. After the agent's copy the root reads age 60 or more.">
+              <path class="ln" d="M200 42 V64 H66 V84"/>
+              <path class="ln" d="M200 42 V84"/>
+              <path class="ln" d="M200 42 V64 H334 V84"/>
+              <text class="br" x="72" y="58">1</text>
+              <text class="br" x="206" y="74">0</text>
+              <text class="br" x="338" y="58">−1</text>
+              <g data-hide-at="3">
+                <rect class="root" x="120" y="4" width="160" height="38" rx="9"/>
+                <text class="lt rt" x="200" y="23">Age 65 or more?</text>
+              </g>
+              <g data-step="3">
+                <rect class="chg" x="120" y="4" width="160" height="38" rx="9"/>
+                <text class="lt rt" x="200" y="23">Age 60 or more?</text>
+              </g>
+              <rect class="l-ok" x="6" y="84" width="120" height="46" rx="9"/>
+              <text class="lt l-ok-t" x="66" y="101">Pharmacy</text>
+              <text class="lt l-ok-t" x="66" y="117">may vaccinate</text>
+              <rect class="l-doc" x="140" y="84" width="120" height="46" rx="9"/>
+              <text class="lt l-doc-t" x="200" y="101">Doctor</text>
+              <text class="lt l-doc-t" x="200" y="117">needed</text>
+              <rect class="l-miss" x="274" y="84" width="120" height="46" rx="9"/>
+              <text class="lt l-miss-t" x="334" y="101">Info</text>
+              <text class="lt l-miss-t" x="334" y="117">missing</text>
+              <path data-step="3" class="trace" style="fill:none;stroke:#1F1E1C;stroke-width:3;stroke-linecap:round" d="M200 42 V64 H66 V84"/>
+            </svg>
+          </div>
+        </section>
+
+        <section class="card impact" data-step="2">
+          <p class="card-title">Impact<span>simulated</span></p>
+          <p style="margin-top:8px">Rule changed: NE zoster pharmacy minimum age, <b>65 → 60</b>. Only this rule row changes.</p>
+          <p style="margin-top:8px">Patient, 62 years, NE, immunocompetent: <b>doctor needed</b> → <b>pharmacy may vaccinate</b>.</p>
+        </section>
+      </div>
+
+      <!-- Column B: the real schema -->
+      <div class="col">
+        <section class="card schema">
+          <p class="card-title">Proposal, as stored<span>UpdateProposal</span></p>
+<pre><span>UpdateProposal {</span><span data-step="1">  id: "UP-SIM-0001",</span><span data-step="1">  detectedAt: "2026-12-05",</span><span data-step="1">  sourceId: "T01",</span><span data-step="1">  changeKind: "changed_passage",</span><span data-step="2">  diff: [{</span><span data-step="2">    ruleId: "ZOSTER.NE.PHARMACY.MIN_AGE",</span><span data-step="2">    before: { type: "age_range", minAgeYears: 65 },</span><span data-step="2" class="new">    after:  { type: "age_range", minAgeYears: 60 },</span><span data-step="2">  }],</span><span data-step="3">  testsBefore: { passed: n, total: N },</span><span data-step="3">  testsAfter:  { passed: n, total: N },</span><span data-step="4" data-hide-at="6">  approvedBy: null,</span><span data-step="6" class="ok">  approvedBy: "maintenance team",</span><span data-hide-at="6">  status: "proposed",</span><span data-step="6" class="ok">  status: "approved",</span><span>}</span></pre>
+          <p class="fields">Each rule keeps its schema: <code>id</code>, <code>type</code>, <code>layer</code>, <code>vaccine</code>, <code>params</code>, <code>citations</code> (verbatim quote, page, version, date), <code>reviewStatus</code>.</p>
+          <p class="fields">Test counts are placeholders (n / N) until the real run.</p>
+        </section>
+      </div>
+
+      <!-- Column C: the people and the events -->
+      <div class="col">
+        <section class="card event" data-step="1">
+          <div class="k">1 · New source</div>
+          <h3>T01 · NE · zoster</h3>
+          <p>Simulated: minimum age 65 → 60.</p>
+        </section>
+
+        <section class="card event" data-step="3">
+          <div class="k">3 · Checks</div>
+          <ul>
+            <li>Quote verbatim on the cited passage</li>
+            <li>Schema strict (zod gate)</li>
+            <li>Acceptance tests re-run</li>
+          </ul>
+        </section>
+
+        <section class="card event warn" data-step="4">
+          <div class="k">4 · Deployed</div>
+          <h3>Copy tagged: not reviewed by humans</h3>
+          <p>The reviewed version is untouched.</p>
+        </section>
+
+        <section class="card event" data-step="5" data-hide-at="6">
+          <div class="k">5 · Ping</div>
+          <h3>Maintainer asked to approve</h3>
+          <div class="btns"><span class="primary">Approve</span><span>Reject</span></div>
+        </section>
+
+        <section class="card event" data-step="6">
+          <div class="k">6 · Approved by a human</div>
+          <h3>Tag removed, change logged</h3>
+        </section>
+
+        <section class="card event" data-step="7">
+          <div class="k">7 · Feedback</div>
+          <h3>A pharmacist reports a wrong canton row</h3>
+          <p>Fixed once, for every user.</p>
+        </section>
+      </div>
+
+    </div>
+  </section>
+</div>
+<script src="slides.js"></script>
+</body>
+</html>

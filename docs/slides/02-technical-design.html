@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PharmaSee · 2 · Technical design</title>
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<div class="frame">
+  <section class="slide">
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12.5 L9.5 18 L20 6" fill="none" stroke="#1F1E1C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>PharmaSee</span>
+      <span class="page">2 / 7</span>
+    </div>
+
+    <div class="head">
+      <h1>Technical design</h1>
+      <p class="lede">The pharmacist platform is deterministic: one decision tree per vaccine. The same facts always give the same path.</p>
+    </div>
+
+    <section class="card platform">
+      <div class="row">
+        <p class="card-title">Pharmacist platform<span>decision trees, one per vaccine</span></p>
+        <div class="legend"><b>1</b> yes &nbsp;·&nbsp; <b>0</b> no &nbsp;·&nbsp; <b>−1</b> unknown, the path stops at “Info missing”</div>
+      </div>
+
+      <div class="trees">
+        <figure class="tree" style="margin:0">
+          <svg viewBox="0 0 400 210" role="img" aria-label="Influenza tree: age 65 or more, then vaccinated this season. Yes gives up to date, no gives due. Under 65 gives not indicated. Unknown gives info missing.">
+            <path class="ln" d="M200 40 V54 H66 V68"/>
+            <path class="ln" d="M200 40 V68"/>
+            <path class="ln" d="M200 40 V54 H334 V68"/>
+            <text class="br" x="72" y="50">1</text>
+            <text class="br" x="206" y="62">0</text>
+            <text class="br" x="338" y="50">−1</text>
+            <rect class="root" x="134" y="6" width="132" height="34" rx="9"/>
+            <text class="lt rt" x="200" y="23">Age 65 or more?</text>
+            <rect class="q" x="2" y="68" width="128" height="36" rx="9"/>
+            <text class="lt qt" x="66" y="86">Vaccinated?</text>
+            <path class="ln" d="M10 104 V180 M10 138 H18 M10 180 H18"/>
+            <rect class="l-ok" x="18" y="122" width="112" height="32" rx="9"/>
+            <text class="lt l-ok-t" x="74" y="138">Up to date</text>
+            <rect class="l-due" x="18" y="164" width="112" height="32" rx="9"/>
+            <text class="lt l-due-t" x="74" y="180">Due</text>
+            <rect class="l-neu" x="136" y="68" width="128" height="36" rx="9"/>
+            <text class="lt l-neu-t" x="200" y="86">Not indicated</text>
+            <rect class="l-miss" x="270" y="68" width="128" height="36" rx="9"/>
+            <text class="lt l-miss-t" x="334" y="86">Info missing</text>
+            <path class="trace" data-step="1" d="M200 40 V54 H66 V68 M10 104 V180 H18"/>
+          </svg>
+          <figcaption>Influenza<span>67 years, not vaccinated: due</span></figcaption>
+        </figure>
+
+        <figure class="tree" style="margin:0">
+          <svg viewBox="0 0 400 210" role="img" aria-label="Shingles tree: age 65 or more, then dose 1 given. Yes gives not yet due, no gives due. Under 65, immunodeficiency gives medical order, otherwise not indicated. Unknown gives info missing.">
+            <path class="ln" d="M200 40 V54 H66 V68"/>
+            <path class="ln" d="M200 40 V68"/>
+            <path class="ln" d="M200 40 V54 H334 V68"/>
+            <text class="br" x="72" y="50">1</text>
+            <text class="br" x="206" y="62">0</text>
+            <text class="br" x="338" y="50">−1</text>
+            <rect class="root" x="134" y="6" width="132" height="34" rx="9"/>
+            <text class="lt rt" x="200" y="23">Age 65 or more?</text>
+            <rect class="q" x="2" y="68" width="128" height="36" rx="9"/>
+            <text class="lt qt" x="66" y="86">Dose 1 given?</text>
+            <path class="ln" d="M10 104 V180 M10 138 H18 M10 180 H18"/>
+            <rect class="l-neu" x="18" y="122" width="112" height="32" rx="9"/>
+            <text class="lt l-neu-t" x="74" y="138">Not yet due</text>
+            <rect class="l-due" x="18" y="164" width="112" height="32" rx="9"/>
+            <text class="lt l-due-t" x="74" y="180">Due</text>
+            <rect class="q" x="136" y="68" width="128" height="36" rx="9"/>
+            <text class="lt qt" x="200" y="86">Immunodeficient?</text>
+            <path class="ln" d="M144 104 V180 M144 138 H152 M144 180 H152"/>
+            <rect class="l-doc" x="152" y="122" width="112" height="32" rx="9"/>
+            <text class="lt l-doc-t" x="208" y="138">Medical order</text>
+            <rect class="l-neu" x="152" y="164" width="112" height="32" rx="9"/>
+            <text class="lt l-neu-t" x="208" y="180">Not indicated</text>
+            <rect class="l-miss" x="270" y="68" width="128" height="36" rx="9"/>
+            <text class="lt l-miss-t" x="334" y="86">Info missing</text>
+            <path class="trace" data-step="1" d="M200 40 V54 H66 V68 M10 104 V138 H18"/>
+          </svg>
+          <figcaption>Shingles (zoster)<span>67 years, dose 1 given: not yet due</span></figcaption>
+        </figure>
+
+        <figure class="tree" style="margin:0">
+          <svg viewBox="0 0 400 210" role="img" aria-label="Booster tree: dose on record, then 20 years passed. Yes gives booster due, no gives up to date. No record gives medical order. Unknown gives info missing.">
+            <path class="ln" d="M200 40 V54 H66 V68"/>
+            <path class="ln" d="M200 40 V68"/>
+            <path class="ln" d="M200 40 V54 H334 V68"/>
+            <text class="br" x="72" y="50">1</text>
+            <text class="br" x="206" y="62">0</text>
+            <text class="br" x="338" y="50">−1</text>
+            <rect class="root" x="134" y="6" width="132" height="34" rx="9"/>
+            <text class="lt rt" x="200" y="23">Dose on record?</text>
+            <rect class="q" x="2" y="68" width="128" height="36" rx="9"/>
+            <text class="lt qt" x="66" y="86">20 years passed?</text>
+            <path class="ln" d="M10 104 V180 M10 138 H18 M10 180 H18"/>
+            <rect class="l-due" x="18" y="122" width="112" height="32" rx="9"/>
+            <text class="lt l-due-t" x="74" y="138">Booster due</text>
+            <rect class="l-ok" x="18" y="164" width="112" height="32" rx="9"/>
+            <text class="lt l-ok-t" x="74" y="180">Up to date</text>
+            <rect class="l-doc" x="136" y="68" width="128" height="36" rx="9"/>
+            <text class="lt l-doc-t" x="200" y="86">Medical order</text>
+            <rect class="l-miss" x="270" y="68" width="128" height="36" rx="9"/>
+            <text class="lt l-miss-t" x="334" y="86">Info missing</text>
+            <path class="trace" data-step="1" d="M200 40 V54 H66 V68 M10 104 V138 H18"/>
+          </svg>
+          <figcaption>Tetanus-diphtheria booster<span>dose at 45, 20 years passed: booster due</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="contents">
+        <div><b>Status</b>Due, up to date, booster due, catch-up, not yet due, not indicated, or information missing.</div>
+        <div><b>Where</b>Pharmacy may vaccinate, follow-up doses only, medical order needed, or doctor needed.</div>
+        <div><b>Why</b>The cited passage: document, page, version and date, checked word for word.</div>
+        <div><b>Show calculation</b>Each step of the path, for example 07.09.2004, then age 45, then +20 years, then 07.09.2024.</div>
+      </div>
+    </section>
+  </section>
+</div>
+<script src="slides.js"></script>
+</body>
+</html>

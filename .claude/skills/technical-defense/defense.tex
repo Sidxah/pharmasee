@@ -1,0 +1,413 @@
+% =====================================================================
+%  START Hack League Zürich 2026 — Technical & Product Defense
+%  Template derived from the EPFL Quantum Hackathon 2026 "Défense technique"
+%  (same DNA: one-sentence problem, why it's hard, pipeline, one section per
+%  component, Decision / Watch out / Intuition boxes, baseline everywhere).
+%
+%  Everything in \fillin{...} must be replaced by a MEASURED value or removed.
+%  Never ship this file with a \fillin left: run `grep -n fillin defense.tex`.
+%  Compile:  pdflatex defense.tex && pdflatex defense.tex   (twice for the TOC)
+%  Language: English by default (international jury). For French, change the
+%  labels in the "Labels" block below.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+
+% ---------------------------------------------------------------- Project ---
+\newcommand{\product}{\fillin{ProductName}}
+\newcommand{\tagline}{\fillin{One-line promise, e.g. ``X but for Y''}}
+\newcommand{\casepartner}{\fillin{Case partner}}
+\newcommand{\eventname}{START Hack League Zürich 2026}
+\newcommand{\teamname}{\fillin{Team name}}
+\newcommand{\persona}{\fillin{Persona first name}}
+
+% ----------------------------------------------------------------- Labels ---
+\newcommand{\lblDecision}{Decision}
+\newcommand{\lblAttention}{Watch out}
+\newcommand{\lblIntuition}{Intuition}
+\newcommand{\lblEvidence}{What the partner told us}
+\newcommand{\lblResearch}{Research basis}
+
+% ---------------------------------------------------------------- Colours ---
+\definecolor{accent}{HTML}{1565C0}
+\definecolor{okgreen}{HTML}{1B7F2A}
+\definecolor{warnred}{HTML}{8B0000}
+\definecolor{infoblue}{HTML}{1E6FC2}
+\definecolor{quotegray}{HTML}{5F6B7A}
+\definecolor{codebg}{HTML}{F3F3F3}
+\definecolor{codecomment}{HTML}{2E8B20}
+\definecolor{codekw}{HTML}{0B3D91}
+\definecolor{codestr}{HTML}{A626A4}
+\definecolor{researchpurple}{HTML}{5E35B1}
+
+% A visible placeholder: red sans-serif text in brackets (line-breakable). Must be gone before submission.
+\newcommand{\fillin}[1]{\textcolor{red!75!black}{\textsf{\small[\,#1\,]}}}
+
+% ------------------------------------------------------------------ Boxes ---
+\newtcolorbox{decision}{enhanced,breakable,colback=okgreen!4,colframe=okgreen,
+  fonttitle=\bfseries\small,title=\lblDecision,boxrule=0.9pt,arc=2pt,left=8pt,right=8pt}
+\newtcolorbox{attention}{enhanced,breakable,colback=warnred!4,colframe=warnred,
+  fonttitle=\bfseries\small,title=\lblAttention,boxrule=0.9pt,arc=2pt,left=8pt,right=8pt}
+\newtcolorbox{intuition}{enhanced,breakable,colback=infoblue!4,colframe=infoblue,
+  fonttitle=\bfseries\small,title=\lblIntuition,boxrule=0.9pt,arc=2pt,left=8pt,right=8pt}
+\newtcolorbox{evidence}{enhanced,breakable,colback=quotegray!5,colframe=quotegray,
+  fonttitle=\bfseries\small,title=\lblEvidence,boxrule=0.9pt,arc=2pt,left=8pt,right=8pt}
+% Research basis: principle -> paper's finding -> what WE measured on the case data.
+% Only cite papers you have opened (see research_bank.md). Never claim a result you did not measure.
+\newtcolorbox{research}{enhanced,breakable,colback=researchpurple!4,colframe=researchpurple,
+  fonttitle=\bfseries\small,title=\lblResearch,boxrule=0.9pt,arc=2pt,left=8pt,right=8pt}
+
+% ------------------------------------------------------------------- Code ---
+\lstdefinelanguage{TypeScript}{
+  keywords={const,let,var,function,return,if,else,for,while,await,async,import,
+    from,export,default,new,type,interface,class,extends,try,catch,throw,true,false,null,undefined},
+  sensitive=true, comment=[l]{//}, morecomment=[s]{/*}{*/},
+  morestring=[b]', morestring=[b]", morestring=[b]`}
+\lstset{
+  basicstyle=\ttfamily\footnotesize, backgroundcolor=\color{codebg},
+  frame=single, rulecolor=\color{black!60}, numbers=left, numberstyle=\tiny\color{black!50},
+  keywordstyle=\color{codekw}\bfseries, commentstyle=\color{codecomment},
+  stringstyle=\color{codestr}, breaklines=true, showstringspaces=false,
+  columns=fullflexible, keepspaces=true, xleftmargin=1.2em, framexleftmargin=1.2em}
+
+% ------------------------------------------------------- Header / footer ---
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\eventname{} --- \casepartner}
+\fancyhead[R]{\small\product{} --- Technical defense}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+
+% =====================================================================
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{fancy}
+\vspace*{1.2cm}
+{\color{accent}\rule{\linewidth}{2pt}}
+\begin{center}
+  {\fontsize{26}{30}\selectfont \product\par}\vspace{6pt}
+  {\large\bfseries \tagline\par}\vspace{6pt}
+  {\large Technical \& Product Defense\par}\vspace{4pt}
+  {\normalsize\itshape A research-grounded design, measured against today's process\par}
+\end{center}
+{\color{accent}\rule{\linewidth}{2pt}}
+\vspace{1cm}
+\begin{center}
+  \eventname{} --- \casepartner{} case\\[4pt]
+  Team \teamname{} \quad\textperiodcentered\quad \fillin{members}\\[4pt]
+  Live demo: \fillin{https://...} \quad\textperiodcentered\quad Code: \fillin{github.com/...}\\[10pt]
+  \fillin{6 December 2026}
+\end{center}
+\vspace{0.8cm}
+\tableofcontents
+\end{titlepage}
+
+% =====================================================================
+\section{Overview}
+\subsection{The problem in one sentence}
+% Persona + situation + number. Use the partner's own words (quote the case).
+Every \fillin{day/week}, \persona{}, a \fillin{role} at \casepartner{}, has to
+\fillin{task} for \fillin{N} \fillin{clients/assets/cases}. Today this takes
+\fillin{X minutes} per \fillin{unit} and \fillin{what goes wrong}.
+
+\subsection{Why it is hard}
+% Three reasons, each with a number. This is what makes the jury respect the work.
+\begin{enumerate}
+  \item \textbf{\fillin{Reason 1}}: \fillin{number that proves it, e.g. 14 data sources, 3 languages}.
+  \item \textbf{\fillin{Reason 2}}: \fillin{e.g. an LLM alone gets X\% of decisions wrong on the case examples}.
+  \item \textbf{\fillin{Reason 3}}: \fillin{e.g. the jury tests on unseen data: nothing can be hard-coded}.
+\end{enumerate}
+
+\subsection{The central idea}
+% One sentence, the equivalent of "simplify before predicting".
+\fillin{e.g. ``The rules decide, the AI explains, the voice delivers.''}
+Instead of \fillin{the obvious approach everybody builds}, we \fillin{our approach},
+following the principle that \fillin{principle, e.g. language models should explain, not decide}~\cite{REF1}.
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=5mm,
+  stage/.style={draw=accent!70!black,fill=accent!8,rounded corners=3pt,
+    minimum width=6.4cm,minimum height=9mm,align=center,font=\small},
+  arr/.style={-{Stealth[length=2.2mm]},thick,accent!70!black}]
+  \node[stage] (a) {\textbf{Partner data}\\\fillin{API / files, volume}};
+  \node[stage,below=of a] (b) {\textbf{Ingestion \& normalisation}\\any file with the same schema};
+  \node[stage,below=of b] (c) {\textbf{Deterministic engine}\\rules / scores $\rightarrow$ decision};
+  \node[stage,below=of c] (d) {\textbf{LLM layer (Nebius)}\\explains, never decides};
+  \node[stage,below=of d] (e) {\textbf{Voice agent (ElevenLabs)}\\talks and drives the UI};
+  \node[stage,below=of e] (f) {\textbf{Action for \persona}\\\fillin{report / alert / approval}};
+  \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[arr] (\x) -- (\y);
+\end{tikzpicture}
+\end{center}
+
+\begin{decision}
+This pipeline turns \fillin{the hard problem, with numbers} into
+\fillin{the tractable problem, with numbers}. That is what lets us beat today's
+manual process by \fillin{X$\times$ / Y\%} while staying auditable.
+\end{decision}
+
+% =====================================================================
+\section{Research foundations}
+% The "researcher" layer. Each row: a design principle we apply, where it comes
+% from, what the paper found, and what WE measured on the case data (Section~\ref{sec:eval}).
+% 4-6 rows. Only verified papers (research_bank.md). Paraphrase, never long quotes.
+Our design is not improvised: each core choice applies a result from the literature,
+and we checked it on \casepartner{}'s data instead of taking it on faith.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.22\linewidth}p{0.13\linewidth}p{0.30\linewidth}p{0.27\linewidth}@{}}
+\toprule
+\textbf{Principle we apply} & \textbf{Source} & \textbf{What the paper found} & \textbf{What we measured}\\
+\midrule
+\fillin{The LLM explains, rules decide} & \cite{REF1} & \fillin{finding, paraphrased} & \fillin{our number, Sec.~\ref{sec:eval}}\\
+\fillin{Ground answers in the partner's data} & \cite{REF2} & \fillin{finding} & \fillin{our number}\\
+\fillin{Escalate to a human when unsure} & \cite{REF3} & \fillin{finding} & \fillin{our number}\\
+\fillin{Explanations must support, not replace, judgement} & \cite{REF4} & \fillin{finding} & \fillin{our number}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{intuition}
+\fillin{Why this matters for \casepartner{} in one everyday sentence, e.g.
+``A bank would not let a brilliant intern sign loans alone; the literature says
+the same about language models, so ours drafts and the rules sign.''}
+\end{intuition}
+
+\begin{attention}
+We cite papers for the \emph{principles} we apply; we do not claim to reproduce
+their results. Every number in this document was measured by us, on the case
+data, with the script in \texttt{eval/}.
+\end{attention}
+
+% =====================================================================
+\section{Component 1 --- Data \& ingestion}
+\subsection{The data}
+% Same as "Cell 1": what the file/API contains, shapes, ranges.
+The case provides \fillin{source}: \fillin{rows} rows $\times$ \fillin{fields} fields
+(\fillin{period}). We use \fillin{which fields} and ignore \fillin{which, and why}.
+
+\begin{lstlisting}[language=TypeScript]
+// src/lib/ingest.ts  (replace with the real 3-6 lines)
+const rows = await loadPartnerData(file);           // any file with the case schema
+const clean = rows.filter(isValid).map(normalise);  // units, dates, currencies
+const byClient = groupBy(clean, r => r.clientId);   // one object per persona unit
+\end{lstlisting}
+\textbf{Line 1}: \fillin{what it does, in plain words}.
+\textbf{Line 2}: \fillin{...}.
+\textbf{Line 3}: \fillin{...}.
+
+\begin{attention}
+Nothing is hard-coded to the demo examples (names, IDs, scenario titles).
+The jury may run \product{} on data it has never seen; we tested it on
+\fillin{N} files we did not build the demo on (Section~\ref{sec:eval}).
+\end{attention}
+
+% =====================================================================
+\section{Component 2 --- The deterministic engine}
+\subsection{Why rules decide and the LLM does not}
+\begin{intuition}
+\fillin{Everyday analogy. E.g.: a pilot (rules) flies the plane; the co-pilot
+(LLM) explains to the passengers what is happening. You never let the
+co-pilot's eloquence choose the altitude.}
+\end{intuition}
+
+\begin{research}
+\fillin{Paper} \cite{REF1} shows that \fillin{finding}. We therefore \fillin{design
+consequence}. On our \fillin{N} labelled examples this gave \fillin{number} (table below).
+\end{research}
+
+\subsection{Alternatives we tested}
+% Same as "Pourquoi pas d'autres transformations ?": rejected options + reason.
+\begin{center}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+\textbf{Approach} & \textbf{Correct decisions} & \textbf{Latency} & \textbf{Why rejected / kept}\\
+\midrule
+LLM decides alone           & \fillin{\%} & \fillin{ms} & \fillin{hallucinations, not auditable}\\
+Rules only                  & \fillin{\%} & \fillin{ms} & \fillin{correct but unreadable for the persona}\\
+\textbf{Rules + LLM explains} & \textbf{\fillin{\%}} & \textbf{\fillin{ms}} & \textbf{kept: correct, explained, auditable}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Measured on \fillin{N} labelled examples taken from \fillin{the case's sample questions}.
+
+\begin{decision}
+\fillin{One sentence with the winning number.}
+\end{decision}
+
+% =====================================================================
+\section{Component 3 --- LLM layer (Nebius Token Factory)}
+\subsection{Model choice}
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Model} & \textbf{Valid JSON} & \textbf{p50 latency} & \textbf{Cost / 1k calls} & \textbf{Quality (1--5)}\\
+\midrule
+\fillin{model A} & \fillin{\%} & \fillin{ms} & \fillin{CHF} & \fillin{}\\
+\fillin{model B} & \fillin{\%} & \fillin{ms} & \fillin{CHF} & \fillin{}\\
+\textbf{\fillin{chosen}} & \textbf{\fillin{\%}} & \textbf{\fillin{ms}} & \textbf{\fillin{CHF}} & \textbf{\fillin{}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lstlisting}[language=TypeScript]
+// app/api/explain/route.ts  (server-side only: the key never reaches the browser)
+const r = await nebius.chat.completions.create({
+  model: process.env.NEBIUS_MODEL!,
+  response_format: { type: "json_object" },          // parseable, testable
+  messages: [{ role: "system", content: EXPLAIN_ONLY }, // may explain, may not decide
+             { role: "user", content: JSON.stringify(decision) }],
+});
+\end{lstlisting}
+\textbf{Line 4}: \fillin{why JSON}. \textbf{Line 5}: \fillin{what the system prompt forbids}.
+
+\begin{research}
+Grounding: \fillin{the model only sees the engine's decision and the source rows},
+following \cite{REF2}. Evaluation: \fillin{how we scored explanations, e.g.
+LLM-as-a-judge with a rubric, checked by hand on N samples}.
+\end{research}
+
+\begin{attention}
+If the model is down or returns invalid JSON, \product{} falls back to a
+template explanation built from the engine's output. The demo cannot break on
+the LLM. Measured fallback rate: \fillin{\%}.
+\end{attention}
+
+% =====================================================================
+\section{Component 4 --- Voice agent (ElevenLabs)}
+\subsection{Why voice}
+\fillin{The persona's real constraint: hands busy, on the phone with a client,
+on a building site...}. Voice is not a gimmick here: \fillin{measured benefit}.
+\fillin{Optional: one verified reference on voice / multimodal interaction}.
+
+\subsection{How the agent drives the interface}
+\begin{lstlisting}[language=TypeScript]
+const conv = useConversation({
+  clientTools: { openClient: ({ id }) => { select(id); return "opened"; } },
+});
+await conv.startSession({ agentId: AGENT_ID });
+\end{lstlisting}
+\textbf{Line 2}: when \persona{} says ``\fillin{example}'', the agent calls
+\texttt{openClient} and the screen changes while it speaks.
+
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Measure} & \textbf{Value}\\
+\midrule
+Time to first audio & \fillin{ms}\\
+Tool-call success on \fillin{N} spoken requests & \fillin{\%}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{Component 5 --- Interface \& the one flow}
+\fillin{Screenshot}: \verb|\includegraphics[width=\linewidth]{shots/flow.png}|
+
+The demo follows one path: \fillin{step 1} $\rightarrow$ \fillin{step 2}
+$\rightarrow$ \fillin{final action}. Each screen exists because
+\fillin{partner quote or case requirement}.
+
+\begin{evidence}
+``\fillin{Exact words from the partner during Saturday's slot.}''
+--- \fillin{name, role, \casepartner}
+\end{evidence}
+
+% =====================================================================
+\section{Evaluation against the baseline}\label{sec:eval}
+\subsection{The baseline}
+% Same role as the "Naïve" model: the yardstick everything is compared to.
+The baseline is \textbf{what \persona{} does today}: \fillin{manual process}.
+Every number below is a ratio against it. Method: \fillin{N} cases taken from
+\fillin{the case's sample questions / partner data}, labelled by \fillin{who}, never
+used while building the prompts or rules (held-out, as in any ML evaluation).
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Approach} & \textbf{Time / unit} & \textbf{Errors} & \textbf{Ratio vs today}\\
+\midrule
+Today (manual)            & \fillin{min} & \fillin{} & 1.00$\times$\\
+LLM chatbot only          & \fillin{min} & \fillin{} & \fillin{$\times$}\\
+\textbf{\product}         & \textbf{\fillin{min}} & \textbf{\fillin{}} & \textbf{\fillin{$\times$}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The result that surprised us}
+% The equivalent of the "ranking inversion": a counter-intuitive finding.
+\fillin{E.g.: the bigger model was more fluent but wrong more often; or the
+partner cared about X, not Y.} This changed our design: \fillin{how}.
+
+\subsection{Robustness on unseen data}
+\fillin{N} files / scenarios we did not design for: \fillin{results}.
+
+% =====================================================================
+\section{Business value}
+\begin{itemize}
+  \item \textbf{Time saved}: \fillin{min/unit} $\times$ \fillin{units/year} $\times$
+        \fillin{users} $=$ \fillin{hours / CHF per year}.
+  \item \textbf{Cost to run}: \fillin{CHF per user per month} (LLM + voice + hosting).
+  \item \textbf{Adoption path}: \fillin{pilot with one team, integration point}.
+\end{itemize}
+
+% =====================================================================
+\section{Honest limits}
+\begin{center}
+\begin{tabular}{@{}p{0.42\linewidth}p{0.5\linewidth}@{}}
+\toprule
+\textbf{Real today} & \textbf{Simulated for the demo}\\
+\midrule
+\fillin{e.g. partner API, engine, explanations, voice} & \fillin{e.g. bank transfer, CRM write-back}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Next steps with \casepartner{}: \fillin{1--3 concrete steps}.
+
+% =====================================================================
+\section{Conclusions}
+\subsection{What we proved}
+\begin{enumerate}
+  \item \textbf{\fillin{Claim 1}}: \fillin{number}.
+  \item \textbf{\fillin{Claim 2}}: \fillin{number}.
+  \item \textbf{\fillin{Claim 3}}: \fillin{number}.
+\end{enumerate}
+\subsection{The open question}
+\fillin{What we would test with the partner's real environment.}
+
+% ------------------------------------------------------------- References ---
+% Copy verified entries from research_bank.md. Keys must match the \cite{} above.
+% Format: Authors (et al.). Title. Venue, year. arXiv/DOI link.
+\begin{thebibliography}{99}
+\bibitem{REF1} \fillin{Authors. Title. Venue, Year. arXiv:XXXX.XXXXX}
+\bibitem{REF2} \fillin{...}
+\bibitem{REF3} \fillin{...}
+\bibitem{REF4} \fillin{...}
+\bibitem{CASE} \casepartner{} case brief, \eventname.
+\bibitem{NEBIUS} Nebius Token Factory documentation, \url{https://docs.tokenfactory.nebius.com}.
+\bibitem{ELEVEN} ElevenLabs Agents documentation, \url{https://elevenlabs.io/docs}.
+\end{thebibliography}
+
+\end{document}

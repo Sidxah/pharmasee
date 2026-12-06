@@ -1,0 +1,4 @@
+# Files ignored by git that `claude -w <name>` should copy into new worktrees
+.env
+.env.local
+.env.development.local

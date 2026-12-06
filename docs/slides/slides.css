@@ -1,0 +1,397 @@
+/* PharmaSee slides. Same tokens as the app (src/styles.css): warm canvas, ink text,
+   white bordered cards, serif headings, system sans. Slides are 1280 x 720 and scale to the window.
+
+   Presenting: right click = next step, then next slide. Shift + right click = back. Arrow keys work too.
+   Elements with data-step="n" appear at step n. Elements with data-hide-at="n" disappear at step n.
+   Elements with data-up-at="n" get the class is-up at step n. */
+:root {
+  --bg: #FAF9F5;
+  --ink: #1F1E1C;
+  --card: #FFFFFF;
+  --border: #E8E5DC;
+  --hair: #F1EEE7;
+  --soft: #F3F1EA;
+  --muted: #6E6B64;
+  --faint: #A19D94;
+  --ok: #2E6E4E;
+  --ok-soft: #E7F0EA;
+  --doctor: #A8502A;
+  --doctor-soft: #F7EBE5;
+  --font-sans: "Anthropic Sans", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-heading: "Anthropic Serif", Georgia, "Times New Roman", Times, serif;
+  --font-code: ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #EDEAE2;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.frame {
+  position: relative;
+  margin: 24px auto;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.slide {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 720px;
+  transform-origin: 0 0;
+  background: var(--bg);
+  padding: 30px 56px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hint for the presenter, fades after a few seconds */
+.hint {
+  position: absolute;
+  left: 14px;
+  bottom: 8px;
+  font-size: 12px;
+  color: var(--faint);
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+.hint.off { opacity: 0; }
+
+/* ---------- Steps (live presentation) ---------- */
+[data-step] { opacity: 0; }
+[data-step].is-on { opacity: 1; animation: rise 0.5s ease both; }
+.event[data-step]:not(.is-on) { display: none; }
+[data-hide-at].is-off { display: none; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { [data-step].is-on { animation: none; } }
+
+/* Brand row: same check mark and name as the app shell */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 24px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.brand svg { width: 22px; height: 22px; flex: none; }
+.brand .page { margin-left: auto; font-size: 13px; font-weight: 400; color: var(--faint); }
+
+h1 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 38px;
+  line-height: 1.15;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: 18px;
+}
+.lede {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--muted);
+  max-width: 470px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 24px;
+  min-height: 0;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+.card-title span {
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 8px;
+  font-size: 14px;
+}
+
+.muted { color: var(--muted); }
+.faint { color: var(--faint); }
+
+/* ---------- Slide 2: decision trees ---------- */
+.platform { margin-top: 20px; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.platform .row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.legend { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.legend b { color: var(--ink); font-weight: 600; }
+
+.trees {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: auto 0;
+  padding-top: 14px;
+}
+.tree figcaption { margin-top: 6px; font-size: 16px; font-weight: 600; text-align: center; }
+.tree figcaption span { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+.tree svg { display: block; width: 100%; height: auto; }
+.tree svg .ln { fill: none; stroke: var(--faint); stroke-width: 1.4; }
+.tree svg .trace { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.tree svg .br { font: 500 12px var(--font-sans); fill: var(--muted); }
+.tree svg .lt { font: 500 14px var(--font-sans); text-anchor: middle; dominant-baseline: central; }
+.tree svg .qt { font-size: 13px; }
+.tree svg .root { fill: var(--ink); }
+.tree svg .rt { fill: #FFFFFF; }
+.tree svg .q { fill: #FFFFFF; stroke: var(--ink); stroke-width: 1.2; }
+.tree svg .qt { fill: var(--ink); }
+.tree svg .l-due { fill: var(--ink); }
+.tree svg .l-due-t { fill: #FFFFFF; }
+.tree svg .l-ok { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 1.2; }
+.tree svg .l-ok-t { fill: var(--ok); }
+.tree svg .l-doc { fill: var(--doctor-soft); stroke: var(--doctor); stroke-width: 1.2; }
+.tree svg .l-doc-t { fill: var(--doctor); }
+.tree svg .l-neu { fill: var(--soft); }
+.tree svg .l-neu-t { fill: var(--muted); }
+.tree svg .l-miss { fill: #FFFFFF; stroke: var(--faint); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.tree svg .l-miss-t { fill: var(--muted); }
+.tree svg .chg { fill: var(--ink); stroke: var(--doctor); stroke-width: 2.4; }
+
+.contents {
+  margin-top: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  border-top: 1px solid var(--hair);
+  padding-top: 16px;
+}
+.contents div { font-size: 14px; color: var(--muted); line-height: 1.45; }
+.contents b { display: block; color: var(--ink); font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+
+/* ---------- Slide 3: maintenance agent ---------- */
+.status-bar {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--ink);
+  color: #FFFFFF;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 15px;
+  line-height: 1.4;
+  min-height: 46px;
+}
+.status-bar .tag {
+  flex: none;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #D9D5CB;
+  border: 1px solid #5A5752;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.agent-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr 1fr;
+  gap: 18px;
+  margin-top: 14px;
+  flex: 1;
+  min-height: 0;
+}
+.agent-grid .col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.agent-grid .col > * { flex-shrink: 0; }
+.agent-grid .card { padding: 16px 18px; }
+.agent-grid .card-title { font-size: 15px; }
+.agent-grid .card-title span { font-size: 13px; }
+.agent-grid p { margin: 0; font-size: 14px; line-height: 1.45; }
+.agent-grid .small { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+.tree-mini svg { display: block; width: 100%; height: auto; margin-top: 6px; }
+.tree-mini svg .ln { fill: none; stroke: var(--faint); stroke-width: 1.4; }
+.tree-mini svg .br { font: 500 12px var(--font-sans); fill: var(--muted); }
+.tree-mini svg .lt { font: 500 14px var(--font-sans); text-anchor: middle; dominant-baseline: central; }
+.tree-mini svg .root { fill: var(--ink); }
+.tree-mini svg .rt { fill: #FFFFFF; }
+.tree-mini svg .chg { fill: var(--ink); stroke: var(--doctor); stroke-width: 2.4; }
+.tree-mini svg .l-ok { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 1.2; }
+.tree-mini svg .l-ok-t { fill: var(--ok); }
+.tree-mini svg .l-doc { fill: var(--doctor-soft); stroke: var(--doctor); stroke-width: 1.2; }
+.tree-mini svg .l-doc-t { fill: var(--doctor); }
+.tree-mini svg .l-miss { fill: #FFFFFF; stroke: var(--faint); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.tree-mini svg .l-miss-t { fill: var(--muted); }
+
+.impact { background: var(--soft); border: 0; }
+.impact b { font-weight: 600; }
+
+.schema pre {
+  margin: 10px 0 0;
+  font-family: var(--font-code);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--soft);
+  border-radius: 10px;
+  padding: 12px 14px;
+  white-space: pre;
+  overflow: hidden;
+}
+.schema pre span { display: block; }
+.schema pre .new { color: var(--doctor); font-weight: 600; }
+.schema pre .ok { color: var(--ok); font-weight: 600; }
+.schema pre .c { color: var(--faint); }
+.schema .fields { margin-top: 10px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.schema .fields code { font-family: var(--font-code); font-size: 12px; color: var(--ink); }
+
+.event { padding: 11px 16px; }
+.event .k { font-size: 11.5px; color: var(--faint); letter-spacing: 0.03em; text-transform: uppercase; }
+.event h3 { margin: 1px 0 2px; font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.event p { font-size: 13px; line-height: 1.4; color: var(--muted); margin: 0; }
+.event ul { list-style: none; padding: 0; margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.event li { padding: 1px 0; }
+.event li::before { content: "✓  "; color: var(--ok); font-weight: 600; }
+.event .btns { display: flex; gap: 8px; margin-top: 10px; }
+.event .btns span {
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 14px;
+  color: var(--ink);
+}
+.event .btns span.primary { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+.event.warn { border-color: var(--doctor); }
+.event.warn .k { color: var(--doctor); }
+
+/* ---------- Slide 4: safety by design ---------- */
+.motto {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  transition: top 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), left 0.8s, right 0.8s, text-align 0.8s;
+}
+.motto h1 {
+  font-size: 84px;
+  line-height: 1.05;
+  transition: font-size 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.motto.is-up {
+  top: 96px;
+  left: 56px;
+  right: 56px;
+  transform: none;
+  text-align: left;
+}
+.motto.is-up h1 { font-size: 38px; }
+
+.pillars {
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  top: 220px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.pillar {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 28px 30px;
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+}
+.pillar .pn { font-size: 14px; color: var(--faint); }
+.pillar h2 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.15;
+  margin: 14px 0 14px;
+}
+.pillar p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--muted); }
+.pillar .fact { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--hair); font-size: 14px; color: var(--ink); }
+
+/* ---------- Slide 6: benefits and adoption ---------- */
+.two-col {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 24px;
+  margin-top: 28px;
+  flex: 1;
+  min-height: 0;
+}
+.two-col .card-title { margin-bottom: 6px; }
+.benefit { padding: 14px 0; border-top: 1px solid var(--hair); }
+.benefit:first-of-type { border-top: 0; padding-top: 4px; }
+.benefit h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.benefit p { margin: 0; font-size: 17px; line-height: 1.5; }
+.stat { font-family: var(--font-heading); font-size: 64px; line-height: 1; color: var(--ink); }
+.stat-note { font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+.adopt ol { list-style: none; padding: 0; margin: 12px 0 0; }
+.adopt li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--hair);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.adopt li:first-child { border-top: 0; }
+.adopt li .n {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.adopt li b { font-weight: 600; display: block; }
+.adopt li span { color: var(--muted); font-size: 14.5px; }
+.adopt .note {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--soft);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.adopt .note b { color: var(--ink); font-weight: 600; }
+
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  body { background: none; }
+  .frame { margin: 0 !important; width: 1280px !important; height: 720px !important; break-after: page; }
+  .slide { transform: none !important; }
+  .hint { display: none; }
+  [data-step] { opacity: 1 !important; display: block !important; }
+  .event[data-step] { display: block !important; }
+}

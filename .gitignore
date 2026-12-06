@@ -1,0 +1,58 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+.output
+.vinxi
+.tanstack/**
+.nitro
+*.local
+
+# Wrangler / Cloudflare
+.wrangler/
+.dev.vars
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+submission.zip
+defense/*.aux
+defense/*.log
+defense/*.out
+defense/*.toc
+package-lock.json
+
+# Pipeline 1 (Python, offline)
+pipeline/.venv/
+pipeline/build/
+__pycache__/
+.pytest_cache/
+
+# Eval reports (T26): local latency; test-score.json is committed
+eval/out/report.*
+# booklet bench raw readings (never committed)
+eval/out/booklets/
+
+# Update agent proposals (T24): hold a copy of a new source file
+pipeline/updates/

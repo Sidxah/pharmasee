@@ -1,0 +1,6 @@
+# Pipeline 1 (offline knowledge build). Never deployed, calls no external API.
+# Versions are pinned: the extracted page text (and so the quote validation) depends on pymupdf.
+pymupdf==2.2
+openpyxl==3.1.5
+pydantic==2.14.4
+pytest==9.2.0

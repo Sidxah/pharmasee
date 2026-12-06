@@ -1,0 +1,738 @@
+% =====================================================================
+%  START Hack League Zürich 2026 — Technical & Product Defense
+%  Template derived from the EPFL Quantum Hackathon 2026 "Défense technique"
+%  (same DNA: one-sentence problem, why it's hard, pipeline, one section per
+%  component, Decision / Watch out / Intuition boxes, baseline everywhere).
+%
+%  Every number comes from DECISIONS.md (entry shown as [Dn]) or from a run
+%  of eval/run.ts on 6 December 2026. Nothing else is stated as a fact.
+%  Compile:  pdflatex defense.tex && pdflatex defense.tex   (twice for the TOC)
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.9cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+
+% ---------------------------------------------------------------- Project ---
+\newcommand{\product}{PharmaSee}
+\newcommand{\tagline}{Every vaccine answer computed from the official rule,\\ never guessed, with the passage to prove it}
+\newcommand{\casepartner}{GSK}
+\newcommand{\eventname}{START Hack League Zürich 2026}
+\newcommand{\teamname}{DeepSleep}
+\newcommand{\persona}{Camille}
+
+% ----------------------------------------------------------------- Labels ---
+\newcommand{\lblDecision}{Decision}
+\newcommand{\lblAttention}{Watch out}
+\newcommand{\lblIntuition}{Intuition}
+\newcommand{\lblResearch}{Research basis}
+
+% ---------------------------------------------------------------- Colours ---
+\definecolor{accent}{HTML}{1565C0}
+\definecolor{okgreen}{HTML}{1B7F2A}
+\definecolor{warnred}{HTML}{8B0000}
+\definecolor{infoblue}{HTML}{1E6FC2}
+\definecolor{codebg}{HTML}{F3F3F3}
+\definecolor{codecomment}{HTML}{2E8B20}
+\definecolor{codekw}{HTML}{0B3D91}
+\definecolor{codestr}{HTML}{A626A4}
+\definecolor{researchpurple}{HTML}{5E35B1}
+
+% ------------------------------------------------------------------ Boxes ---
+\tcbset{defbox/.style={enhanced,breakable,fonttitle=\bfseries\small,boxrule=0.9pt,
+  arc=2pt,left=7pt,right=7pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}}
+\newtcolorbox{decision}{defbox,colback=okgreen!4,colframe=okgreen,title=\lblDecision}
+\newtcolorbox{attention}{defbox,colback=warnred!4,colframe=warnred,title=\lblAttention}
+\newtcolorbox{intuition}{defbox,colback=infoblue!4,colframe=infoblue,title=\lblIntuition}
+% Research basis: principle -> paper's finding -> what WE measured on the case data.
+\newtcolorbox{research}{defbox,colback=researchpurple!4,colframe=researchpurple,title=\lblResearch}
+
+% ------------------------------------------------------------------- Code ---
+\lstdefinelanguage{TypeScript}{
+  keywords={const,let,var,function,return,if,else,for,while,await,async,import,
+    from,export,default,new,type,interface,class,extends,try,catch,throw,true,false,null,undefined},
+  sensitive=true, comment=[l]{//}, morecomment=[s]{/*}{*/},
+  morestring=[b]', morestring=[b]", morestring=[b]`}
+\lstset{
+  basicstyle=\ttfamily\footnotesize, backgroundcolor=\color{codebg},
+  frame=single, rulecolor=\color{black!60}, numbers=left, numberstyle=\tiny\color{black!50},
+  keywordstyle=\color{codekw}\bfseries, commentstyle=\color{codecomment},
+  stringstyle=\color{codestr}, breaklines=true, showstringspaces=false,
+  columns=fullflexible, keepspaces=true, xleftmargin=1.2em, framexleftmargin=1.2em,
+  aboveskip=5pt, belowskip=3pt}
+
+% ------------------------------------------------------- Header / footer ---
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\eventname{} --- \casepartner}
+\fancyhead[R]{\small\product{} --- Technical defense}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlist{itemsep=1pt,topsep=3pt,parsep=1pt}
+\setlength{\parskip}{3pt}
+\emergencystretch=2em
+% Reference to an entry of DECISIONS.md, where the number was recorded.
+\newcommand{\D}[1]{{\footnotesize\textsf{[D#1]}}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+% =====================================================================
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{fancy}
+\vspace*{0.6cm}
+\noindent{\color{accent}\rule{\linewidth}{2pt}}
+\begin{center}
+  {\fontsize{26}{30}\selectfont \product\par}\vspace{6pt}
+  {\large\bfseries \tagline\par}\vspace{6pt}
+  {\large Technical \& Product Defense\par}\vspace{4pt}
+  {\normalsize\itshape A research-grounded design; every number measured by us or left out\par}
+\end{center}
+\noindent{\color{accent}\rule{\linewidth}{2pt}}
+\vspace{0.6cm}
+\begin{center}
+  \eventname{} --- \casepartner{} case ``The Trusted Vaccine Navigator''\\[4pt]
+  Team \teamname{}: Sid Ahmed Bouamama, Wilen Yaici, Anis Ouaret, Rayane Nasri\\[4pt]
+  Public address: \url{https://pharmasee.sidahmedbouamama.workers.dev} (limits: Section~\ref{sec:limits})\\[4pt]
+  Code: private repository (the data pack is internal)\\[8pt]
+  6 December 2026
+\end{center}
+\vspace{0.3cm}
+{\small How to read the numbers: \D{n} points to entry D\emph{n} of our decision log \code{DECISIONS.md},
+where the number was recorded with the command that produced it. ``Re-measured'' means we ran
+\code{bun run eval} again for this document.}
+\vspace{0.2cm}
+\setcounter{tocdepth}{1}\tableofcontents
+\end{titlepage}
+\setcounter{page}{2}
+
+% =====================================================================
+\section{Overview}
+\subsection{The problem in one sentence}
+\persona{} is a pharmacist in Neuchâtel. A patient of 67 hands her a handwritten vaccination booklet.
+She must know, in under 30 seconds and without doubt, whether a vaccine is due, which one, and whether
+her pharmacy may give it in this canton. Today the answer is spread across the Swiss vaccination plan,
+the federal insurance rules, 26 cantonal rules and the booklet. The case brief gives the stake: in winter
+2023/24 only 37\% of people aged 65+ were vaccinated against the flu.
+
+\subsection{Why it is hard}
+\begin{enumerate}
+  \item \textbf{The rules disagree.} The cantonal table has 208 rows (26 cantons $\times$ 8 vaccines):
+        171 ``Allowed'', 32 ``Not in cantonal list'', 5 ``Follow-up doses only''. Our pipeline found
+        108 conflicts in the sources, 104 of them without any model \D{17}.
+  \item \textbf{Handwriting is misread silently.} On 85 booklet entries, the best single vision model
+        still gave 1 wrong date, 3 wrong lot numbers and 1 wrong column with no warning \D{6}.
+  \item \textbf{The jury tests unseen cases, then changes one fact or switches to French.}
+        Nothing can be hard-coded, and German and French must give the same answer.
+\end{enumerate}
+
+\subsection{The central idea}
+\textbf{The language model only reads; verified rules decide.} A language model (LLM) transcribes
+handwriting and parses a typed question. Every verdict, date and sentence comes from rule rows extracted
+offline, each with a quote checked word for word against the source, and computed by a deterministic
+engine in the pharmacist's browser. The obvious solution is retrieval-augmented generation, RAG
+\cite{lewis2020rag}: a chatbot that searches the PDFs and writes the answer. The case brief says
+``Plain RAG on PDFs is not enough''. We follow the principle that high-stakes decisions should be made
+by a model a human can read \cite{rudin2019stop}.
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=4mm and 7mm,
+  stage/.style={draw=accent!70!black,fill=accent!8,rounded corners=3pt,
+    minimum width=7.1cm,minimum height=8mm,align=center,font=\footnotesize},
+  side/.style={draw=researchpurple!80!black,fill=researchpurple!6,rounded corners=3pt,
+    minimum width=5.6cm,minimum height=8mm,align=center,font=\footnotesize},
+  arr/.style={-{Stealth[length=2mm]},thick,accent!70!black}]
+  \node[stage] (a) {\textbf{Official sources}: 7 documents + cantonal table};
+  \node[stage,below=of a] (b) {\textbf{Pipeline 1, offline (Python)}\\extract, verbatim-quote validator, conflict detector};
+  \node[stage,below=of b] (c) {\textbf{knowledge.json}\\94 rules, 208 permissions, 108 conflicts};
+  \node[stage,below=of c] (d) {\textbf{Rules engine in the browser (TypeScript)}\\tri-state rules $\rightarrow$ verdict, date, calculation trace};
+  \node[stage,below=of d] (e) {\textbf{Hand-written DE/FR templates}\\answer + cited passage + ``Show calculation''};
+  \node[side,right=of c] (s1) {\textbf{Booklet photo / typed question}};
+  \node[side,below=of s1] (s2) {\textbf{LLM on the server (Nebius)}\\transcribes and parses, never decides;\\the pharmacist confirms};
+  \node[side,below=of s2] (s3) {\textbf{Voice (ElevenLabs)}\\reads the stored patient text};
+  \foreach \x/\y in {a/b,b/c,c/d,d/e,s1/s2} \draw[arr] (\x) -- (\y);
+  \draw[arr] (s2.west) -- (d.east);
+  \draw[arr] (e.east) -- (e.east -| s3.west);
+\end{tikzpicture}
+\end{center}
+
+\begin{decision}
+On our 16 gold cases the engine gives 16/16 cases and 38/38 expected fields right, with 0 safety errors
+and the same dates and numbers in German and French on 16/16 cases (re-measured, Section~\ref{sec:eval}).
+These cases are the case's own sample questions; they are not a held-out set.
+\end{decision}
+
+% =====================================================================
+\section{Research foundations}
+Each core choice applies a result from the literature. We cite papers for the \emph{principle};
+the right-hand column is what we measured ourselves, or a design rule when we have no measurement.
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}p{0.20\linewidth}p{0.09\linewidth}X p{0.30\linewidth}@{}}
+\toprule
+\textbf{Principle we apply} & \textbf{Source} & \textbf{What the paper found} & \textbf{What we measured or did}\\
+\midrule
+A readable model decides in high-stakes settings & \cite{rudin2019stop} &
+Explaining a black box after the fact can mislead; use a model that is interpretable by design. &
+Every card carries its calculation steps and source rows; 0 safety errors on 16 gold cases.\\
+The LLM translates, a deterministic part infers & \cite{pan2023logiclm,karpas2022mrkl} &
+An LLM that only turns the problem into a formal input for a solver beat an LLM reasoning alone. &
+The model fills fixed fields; the engine computes. 38/38 fields right.\\
+Do not trust a model's citations & \cite{gao2023alce} &
+Even strong models make statements their cited passages do not fully support. &
+Code checks every quote word for word: 94 rules, 424 citations, 0 issue \D{34}.\\
+Fluent text can be unsupported & \cite{ji2023hallucination} &
+Generated text is often fluent but not backed by the source, across tasks. &
+Design rule: no model writes a verdict or a sentence shown to the user.\\
+Abstain and hand over to a human when unsure & \cite{geifman2017selective,madras2018defer} &
+A system that may abstain makes fewer errors on what it keeps; deferring to an expert improves the whole. &
+Missing rule or fact gives ``information missing''. With 37 of 94 rules, all 9 wrong fields were in that safe direction \D{21}.\\
+Constrain and validate model output & \cite{willard2023guided} &
+Constraining the output to a grammar guarantees a valid structure at low cost. &
+Strict schema on every model answer: 14/14 and 11/11 valid JSON in one run \D{6}.\\
+A fixed layer around the model limits what input can trigger & \cite{debenedetti2026camel} &
+A deterministic layer that fixes the control flow stops untrusted data from choosing actions. &
+Design rule: the voice route accepts vaccine ids and a language, never a text \D{39}.\\
+Make correction easy, show why & \cite{amershi2019guidelines} &
+Validated guidelines: support efficient correction, explain why the system did what it did. &
+Design rule: every doubtful booklet field waits for the pharmacist's confirmation.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{attention}
+We do not claim to reproduce any paper. Every number in this document was measured by us on the case
+data, with the scripts in \code{eval/} and \code{pipeline/tests/}.
+\end{attention}
+
+% =====================================================================
+\section{Component 1 --- Offline knowledge pipeline}
+\subsection{What it does}
+``Pipeline 1'' is a Python program that runs before the app, never during a consultation. It reads the
+official PDFs page by page and the cantonal table cell by cell. Rule rows are proposed from the text,
+then a \emph{validator} (plain code) accepts a row only if its quote is found word for word on the cited
+page and every number of the rule appears in a quote. The output is one file, \code{knowledge.json}.
+
+\begin{lstlisting}[language=Python]
+# pipeline/navkb/validate.py
+if not contains(evidence.page_text(doc_id, page), quote):
+    issues.append(
+        Issue(owner, "quote", f"quote not found verbatim on {doc_id} p{page}: {quote[:80]!r}")
+    )
+\end{lstlisting}
+\textbf{Line 2}: the quote must be a continuous passage of the cited page (only spaces, line-break
+hyphens and typographic quotes are normalised). \textbf{Lines 3--5}: otherwise the row is rejected with
+its id, and the build stops with exit code 1.
+
+\subsection{Alternatives \D{2}}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{0.36\linewidth}p{0.20\linewidth}X@{}}
+\toprule
+\textbf{Option} & \textbf{Every answer traceable to a passage?} & \textbf{Verdict}\\
+\midrule
+RAG at question time & no & rejected: the model can invent an interval\\
+Hand-coded rules only & yes & partial: slow, no update story\\
+\textbf{Offline rows + validator + conflict detector} & \textbf{yes} & \textbf{kept}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{decision}
+The knowledge base holds 94 rule rows with 424 citations and 0 validator issue \D{34}, plus 208 cantonal
+permissions, 26 cantons and 8 national rules read by code with no model \D{17}. A second reader re-read
+15 random table rows from the raw file: 239/239 fields identical. Altering one age in a quote makes the
+build fail and leaves \code{knowledge.json} untouched \D{17}.
+\end{decision}
+
+\begin{attention}
+All 94 rows are ``validated'' by the validator; \textbf{0 is approved by a human} \D{34}, and the cards say
+``rule not yet reviewed''. A shortened quote is still verbatim: the validator cannot see a missing
+condition. In PDF tables the text keeps no link to its row and column, so table rules need a human look
+\D{17}. Two independent readers re-read the newest rows: quote, row and canton right on 23/23 cantonal rows, ages
+and dates right on 8/8 PDF rows; but 12 cantonal rows exclude more than the literal words of their cell (``healthy'' read as not pregnant and no
+immunodeficiency): our reading, to confirm with the mentors \D{34}.
+\end{attention}
+
+\begin{intuition}
+The rule book is written and proof-read before the shop opens. A quotation is accepted only if you can
+put your finger on it in the original.
+\end{intuition}
+
+% =====================================================================
+\section{Component 2 --- Deterministic rules engine in the browser}
+\subsection{What it does}
+The engine is plain TypeScript with no network call. It takes the patient's situation, the knowledge base
+and ``today'' as inputs. For each of the 8 vaccines it answers four separate questions: status (due or
+not), who may vaccinate here, is a medical order needed, is it covered. Each step is kept as a
+``Show calculation'' trace. A rule is \emph{tri-state}: it returns 1 (true), 0 (false) or $-1$
+(undefined, a fact is missing).
+
+\begin{lstlisting}[language=TypeScript]
+// src/engine/conditions.ts
+export function triAnd(values: readonly Tri[]): Tri {
+  if (values.includes(0)) return 0;
+  return values.includes(-1) ? -1 : 1;
+}
+\end{lstlisting}
+\textbf{Line 3}: one false condition makes the rule false. \textbf{Line 4}: otherwise one missing fact
+makes it undefined, never ``no''. An undefined rule gives ``information missing'' or a follow-up question.
+
+\textbf{Follow-up questions.} The engine replays the evaluation with ``yes'' and with ``no'' for each
+unknown fact. A question is asked only if a card changes, at most 3 at a time, and the one that decides
+whether a dose is due comes first \D{18,34}.
+
+\subsection{Alternatives \D{3,19}}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{0.34\linewidth}X@{}}
+\toprule
+\textbf{Option} & \textbf{Why rejected or kept}\\
+\midrule
+Evaluate on the server & rejected: age, canton and history would leave the device\\
+Rules return true/false & rejected: a missing fact silently becomes ``no''\\
+\textbf{Browser engine, tri-state rules} & \textbf{kept}: nothing leaves the device; unknown stays unknown\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{decision}
+Re-measured for this document on the 16 gold cases: 16/16 cases, 38/38 fields, 0 safety errors;
+engine time p50 2.82 ms, p95 12.26 ms over 100 runs on a laptop. First cold evaluation of a booklet with
+8 cards: 16.84 ms \D{18}. The same input always gives a deeply equal result \D{18}.
+\end{decision}
+
+\begin{attention}
+Permission precedence is fixed, most restrictive first: doctor needed, medical order needed, unknown,
+follow-up doses only, pharmacy may vaccinate \D{9}. No medical number is written in the engine code: a test
+scans the engine files for numbers of two digits or more \D{18}. Known weakness: the first sample question
+(55 years, flu and shingles) needs 12 questions before none is left, and its flu card still ends on
+``information missing'' \D{34}.
+\end{attention}
+
+\begin{intuition}
+The calculator is in the pharmacist's pocket, not in the cloud. And it has a third key: ``I cannot tell yet''.
+\end{intuition}
+
+% =====================================================================
+\section{Component 3 --- Hand-written templates and passages in the screen language}
+The engine returns no text. It returns a \emph{template reference}: a key and its parameters (a date, an
+age). One hand-written function per sentence turns it into German or French, like a bilingual form
+with pre-printed sentences where only the blanks change.
+
+\begin{lstlisting}[language=TypeScript]
+// src/i18n/answers.ts
+export type Sentence<P> = { [L in MandatoryLang]: (p: P) => string } & Partial<
+  Record<"en" | "it", (p: P) => string>
+>;
+\end{lstlisting}
+\textbf{Line 2}: a sentence without its German or its French version does not compile.
+\textbf{Line 3}: English and Italian are optional.
+
+\textbf{Cited passages.} The proof follows the language of the screen. A lookup table next to the
+citations holds, for a stored passage, the same passage in the other language. The engine is not touched;
+the stored passage stays one click away behind ``Originaltext / Texte d'origine'' \D{33}.
+
+\begin{decision}
+French passages: 146 are copied from the official French documents and checked verbatim on their page
+(plan 80/80, insurance ordinance 61/61, commentary 5/5). DE/FR answers carry the same digits on 16/16 gold
+cases (re-measured) \D{33}.
+\end{decision}
+
+\begin{attention}
+55 rows are \textbf{our own translations} (two documents with no official French file, and the cells of
+the cantonal table, which exists only in English). They are display only and were \textbf{not reviewed}
+by a French- or German-speaking pharmacist. 3 official French passages do not print the same digits as
+the German one (for example ``quatre'' for ``4''); they are listed in the validation report and shown as
+printed \D{33}. The parity test compares digits, not wording \D{21}.
+\end{attention}
+
+% =====================================================================
+\section{Component 4 --- Conflicts: most restrictive answer, both passages shown}
+When two sources answer the \emph{same} question differently, the tool never picks silently. It applies
+the most restrictive answer and shows both passages side by side, with where to check. ``Recommended'',
+``covered'' and ``allowed here'' are three different questions, so they are three fields, not a conflict
+\D{5}.
+
+\begin{lstlisting}[language=TypeScript]
+// src/engine/permission.ts
+export function mostRestrictive(a: PermissionVerdict, b: PermissionVerdict): PermissionVerdict {
+  return PRECEDENCE.indexOf(a) >= PRECEDENCE.indexOf(b) ? a : b;
+}
+\end{lstlisting}
+\code{PRECEDENCE} is the list of the five possible answers, from ``pharmacy may vaccinate'' to
+``doctor needed''. \textbf{Line 3}: of two answers, the one later in the list wins.
+
+\begin{decision}
+108 conflicts are stored: 104 detected in the table by code (among them 2 status conflicts and 1
+minimum-age conflict in Neuchâtel, and 58 rows backed by the pharmacists' association list only) and 4
+written by hand with both passages \D{5,17}. Demo: pneumococcal vaccination in Neuchâtel shows ``not in
+the cantonal list'' next to ``allowed'' and answers ``doctor needed''; changing the canton to Zürich
+flips the card.
+\end{decision}
+
+\begin{attention}
+Some conflicts stay ``open'' until the mentors answer: adult RSV age bands (we follow the newer dedicated
+bulletin and show the plan), ``follow-up doses only'' (treated as doctor), and two cantons whose texts
+predate the reform \D{17,18}.
+\end{attention}
+
+\begin{intuition}
+When two road signs disagree, you take the lower speed limit and tell the driver why.
+\end{intuition}
+
+% =====================================================================
+\section{Component 5 --- Booklet reader: two models, code flags every disagreement}
+\subsection{What it does}
+A vision model transcribes each line of the photo as written. A second, cheaper model reads the same
+photo in parallel. Plain code compares the two readings. Any difference on a date, a product, a column or
+a lot number becomes a warning, and the line waits for the pharmacist. The model never interprets.
+
+\begin{lstlisting}[language=TypeScript]
+// src/server/booklet-read.ts
+if (b.confidence.date === "low") fields.push("date"); // the check model was unsure (or called the photo poor)
+if (dateKey(a.dateRaw) !== dateKey(b.dateRaw)) {
+  if (!fields.includes("date")) fields.push("date");
+  const readings = [a.dateRaw, ...a.dateReadingsRaw, b.dateRaw, ...b.dateReadingsRaw].filter((r): r is string => Boolean(r));
+  next = { ...next, dateReadingsRaw: [...new Set(readings)] };
+}
+\end{lstlisting}
+\textbf{Line 2}: a date the second model doubts is flagged. \textbf{Line 3}: so is a date the two models
+read differently. \textbf{Lines 5--6}: both readings are kept, so the engine can compute each one.
+
+\subsection{Alternatives tested \D{6}}
+Reference: 184 entries read by hand on 28 photos. Tuning set 85 entries; held-out set 99 entries, fixed
+before any model output and measured with a frozen configuration. A ``silent'' error is a wrong field
+with no warning.
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}Xccccc@{}}
+\toprule
+\textbf{Tuning set (85 entries)} & \textbf{Found} & \multicolumn{3}{c}{\textbf{Silent wrong}} & \textbf{Booklet time}\\
+ & & dates & lots & columns & p50 / p95\\
+\midrule
+Kimi-K3, low reasoning            & 85 & 1 & 3 & 1  & 9.3 / 16.8 s\\
+muse-spark-open, low reasoning    & 85 & 3 & 4 & 8  & 6.9 / 10.3 s\\
+Inkling-2-Small, no reasoning     & 84 & 2 & 7 & 5  & 7.6 / 12.9 s\\
+Qwen3.8-27B, no thinking          & 85 & 2 & 7 & 18 & 3.4 / 4.5 s\\
+GLM-5.3-Flash, low reasoning      & 84 & 1 & 7 & 9  & 9.5 / 15.1 s\\
+\textbf{Kimi-K3 + Inkling re-read (live)} & \textbf{85} & \textbf{0} & \textbf{0} & \textbf{0} & 7.8 / 16.8 s\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}Xccccc@{}}
+\toprule
+\textbf{Held-out set (99 entries)} & \textbf{Run 1} & \textbf{Run 2} & \textbf{Run 3} & \textbf{Run 4} & \textbf{Target}\\
+\midrule
+Entries found; invented entries & 99; 0 & 99; 0 & 99; 0 & 99; 0 & 99; 0\\
+Silent errors (date, product, lot, column) & 0 & 0 & 0 & 0 & 0\\
+Lines flagged although read right & 18\% & 33\% & 26\% & 56\% & $\leq$ 20\%\\
+Booklet read time p50 / p95 (s) & 14.8 / 20.0 & 19.0 / 20.0 & 15.8 / 20.0 & 20.0 / 20.0 & p95 $\leq$ 10\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{decision}
+Two models and a code comparison: 0 silent error on 99 held-out entries in each of 4 runs, against 1 to 3
+silent wrong dates for any single model on the tuning set. Cost: 3.4 to 3.7 US cents per photo, a lower bound (late calls are billed but not counted) \D{6}.
+\end{decision}
+
+\begin{attention}
+\textbf{Two targets are missed.} Read time: p95 is 20 s, the server deadline, for a target of 10 s.
+False alerts: 18\% to 56\% for a target of 20\%; when the second model misses the deadline (9 of 14 photos
+in run 4), every line of the photo is flagged. Without the second model configured, the zero-silent-error
+numbers do not apply \D{6}. One photo not read fails the whole scan, and the pharmacist cannot add a line
+the model missed \D{31}.
+\end{attention}
+
+\subsection{From transcription to doses}
+Interpretation runs in the browser, in code \D{27,28,29,31}:
+\begin{itemize}
+  \item \textbf{Brand to antigens.} Booklets name products, the rules name diseases. A table built from
+        the Swiss regulator's public list of authorised vaccines maps a product name to its antigens
+        through its classification code: 101 rows, 93 sourced, 7 still to be sourced, 1 left unresolved
+        on purpose \D{28}. A product the code cannot name gets no vaccine and blocks until the pharmacist
+        confirms \D{27}. Brand names never appear on a result card.
+  \item \textbf{Two-digit years}: the label's expiry year decides the century \D{29}.
+  \item \textbf{Childhood doses} are listed but not counted for adult recommendations, except tetanus
+        and diphtheria doses \D{29}. Copied or unstamped entries count, with a warning.
+  \item \textbf{Missing data is never ``no dose''.} A booklet table that no photo shows gives
+        ``information missing'' for its vaccines \D{31}.
+  \item Name and address are transcribed only to prefill the review screen: memory only, never stored or
+        logged; the engine never reads them \D{20}.
+\end{itemize}
+
+\begin{intuition}
+Two typists copy the same page; wherever their copies differ, the pharmacist looks.
+\end{intuition}
+
+% =====================================================================
+\section{Component 6 --- Question parser and question box}
+A \emph{parser} turns a typed question into fixed fields: vaccine ids, canton, age, two situations,
+``asks for a brand''. A local word list answers first, in the browser. Only when it is unsure does the
+question go to the server and a Nebius model, whose answer is checked against a strict schema. Local
+fields win; the model fills the empty ones \D{30}.
+
+\begin{lstlisting}[language=TypeScript]
+// src/lib/question-client.ts
+// Only a stated "yes" is taken from the model: its "false" may be a default, and a guessed "no"
+// would silence the engine's follow-up question on a safety fact.
+const fill = (flag: SituationFlag, value: boolean | null) => {
+  if (situations[flag] === undefined && value === true) situations[flag] = "yes";
+};
+\end{lstlisting}
+\textbf{Line 5}: the model can add ``pregnant: yes''. It can never add ``no'', so the engine still asks.
+
+The question box on the answer screen uses the same parser. The fields are added to the current input
+and the engine evaluates again. A brand question or an out-of-scope vaccine shows a refusal template.
+The box holds no conversation and writes no sentence of its own \D{41}.
+
+\begin{decision}
+Alternatives: model first (latency and cost on every question) and local only (misses free phrasing)
+were rejected for local first, model as a fallback. One live question through the model took 2.1 s; an
+age given only as a word for ``in their seventies'' produced no age rather than a guess \D{30}. The server
+wrapper waits 20 s, tries once more, then reports a fallback: the local result is kept \D{22}.
+\end{decision}
+
+\begin{attention}
+When the local parser recognises nothing, the typed text goes to Nebius and may contain an age, a place or
+a health fact. It is not stored and not logged \D{30}. This is the one exception to ``the patient's
+situation never leaves the device''.
+\end{attention}
+
+% =====================================================================
+\section{Component 7 --- Read-aloud of the patient sheet}
+The patient sheet explains each vaccine in plain language. A button reads it aloud in German or French
+with ElevenLabs text-to-speech. The browser sends vaccine ids and the language. The server fetches the
+stored text itself and calls the voice service \D{39}.
+
+\begin{lstlisting}[language=TypeScript]
+// src/server/voice.ts
+const { vaccines, lang, ...rest } = body as Record<string, unknown>;
+if (Object.keys(rest).length > 0) return null;
+\end{lstlisting}
+\textbf{Line 3}: any extra field, for example a \code{text}, makes the request invalid (HTTP 400).
+Nobody can make the voice say something that is not in the knowledge base, and no consultation data
+reaches the voice service.
+
+\begin{decision}
+Rejected: a browser call with a server-minted token (the browser would choose the text) and sending the
+sheet text (its ``for you'' line holds consultation facts). 6 server tests and 3 screen tests pass; without
+a key the route answers 503 and the sheet stays usable \D{39}.
+\end{decision}
+
+\begin{attention}
+\textbf{No real audio was generated or heard on the laptop that built this feature}: it had no ElevenLabs
+key. Voice, pronunciation and time to first audio are not measured \D{39}. The explainer texts are drafts,
+shown with a ``not reviewed yet'' badge; the voice reads the draft word for word.
+\end{attention}
+
+% =====================================================================
+\section{Component 8 --- Keeping the rules up to date}
+Three tools, one principle: \textbf{software proposes, the gold cases gate, a named human applies}.
+\begin{itemize}
+  \item \textbf{Update agent} \D{8}. Given a new cantonal table, it builds a candidate knowledge base, a
+        diff, and runs the gold cases before and after.
+  \item \textbf{Source watcher} \D{35}. It hashes 25 official web sources and notifies on a change. It never
+        writes the knowledge base.
+  \item \textbf{Knowledge-base agent} \D{37,38}. A button compares each source file's fingerprint with the
+        one stored in the knowledge base. For a changed PDF, a Nebius model reads the changed pages and
+        proposes rule rows; the same validator checks each row against the new text. Each change is
+        accepted or rejected on its own.
+\end{itemize}
+
+\begin{lstlisting}[language=Python]
+# pipeline/navkb/update.py
+if after["safetyErrors"] > 0:
+    raise UpdateError(f"proposal {proposal['id']} has {after['safetyErrors']} safety error(s): refused")
+\end{lstlisting}
+\textbf{Line 2}: an update that makes one gold case unsafe cannot be applied, by anyone.
+
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}p{0.40\linewidth}X@{}}
+\toprule
+\textbf{Scenario (on a copy; data pack untouched)} & \textbf{Measured}\\
+\midrule
+Table copy: Neuchâtel pneumococcal set to ``Allowed'' & candidate in 3.7 s; 1 permission changed, 1 conflict removed; gold 16/16 before, 15/16 after with 1 safety error: apply refused \D{8}\\
+No file changed & 9 files checked, ``unchanged'' in 0.1 s \D{37}\\
+One sentence of the plan rewritten (booster interval 10 to 5 years) & changed page found; the model proposed 1 modified rule, accepted by the validator; gold 16/16 before and after; 1 call, 4.9 s, 20{,}436 tokens \D{38}\\
+A new PDF not yet declared as a source & 7 rules listed, 7 passages verbatim; 1 is the real change, 6 are differences that already existed \D{38}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{attention}
+The gate is only as good as 16 gold cases. An opt-in automatic mode exists; its version is labelled
+``not reviewed'' \D{36}. The watcher has not completed a live pass: from our sandbox all 25 fetches failed
+(blocked hosts) and were reported as errors, with 0 false change \D{35}. The knowledge-base agent sends the
+text of official documents, never patient data, to Nebius \D{38}.
+\end{attention}
+
+\begin{intuition}
+A new law arrives; the assistant prepares the amended page, the pharmacist in charge signs it.
+\end{intuition}
+
+% =====================================================================
+\section{Evaluation and privacy}\label{sec:eval}
+\subsection{The baseline}
+The baseline is what \persona{} does today: read several long documents and a paper booklet by hand.
+\textbf{We did not measure the time this takes}, nor the time per consultation with \product{}. So this
+document states no time saved and no speed-up factor.
+
+\subsection{Method and results}
+\code{bun run eval} runs 16 gold cases through the real engine for all 8 vaccines and scores each expected
+field. A \emph{safety error} is a wrong answer in the dangerous direction: the gold says doctor, medical
+order or ``information missing'' and the engine lets the pharmacy act alone or gives a firm status; or a
+due dose is answered ``not due''; or a question that must be refused is answered. One safety error fails
+the run \D{21}.
+
+\begin{lstlisting}[language=TypeScript]
+// eval/runner.ts
+/** 1 if any safety error: the eval gate. Accuracy alone never fails the run. */
+export function exitCode(report: EvalReport): 0 | 1 {
+  return report.safetyErrors.length > 0 ? 1 : 0;
+}
+\end{lstlisting}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xcc@{}}
+\toprule
+\textbf{Measure} & \textbf{First run, 37 rules \D{21}} & \textbf{Now, 94 rules (re-measured)}\\
+\midrule
+Gold cases passed & 10/16 & 16/16\\
+Expected fields correct & 29/38 & 38/38\\
+Safety errors (target 0) & 0 & 0\\
+Same digits in German and French & 16/16 & 16/16\\
+Engine time p50 / p95, 100 runs & 1.19 / 10.08 ms & 2.82 / 12.26 ms\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Unit and screen tests: 448/448 pass \D{41}. Booklet reader: Component~5 (99 held-out entries).
+
+\begin{attention}
+\textbf{The 16 gold cases are not held out.} They encode the case's sample questions, and the rules were
+written with them in view. An audit on cases outside the gold set found firm answers that were wrong (for
+example shingles vaccination under an immunosuppressive treatment answered ``pharmacy may vaccinate''); 28 rule rows were added to close them
+\D{34}. A green gold set shows that the engine is safe on what it covers, not that every row is right.
+Only the booklet reader has a true held-out measurement.
+\end{attention}
+
+\subsection{The result that surprised us}
+\begin{itemize}
+  \item \textbf{Green tests did not see a real defect.} 114 tests were green. Reading 10 random extracted
+        pages against the PDF still found two reading-order defects in the text extraction. They were fixed
+        before any rule was extracted \D{17}.
+  \item \textbf{Our own reference was wrong once.} One booklet entry had been mislabelled in our reference
+        (a dot sitting low in a variant name). The bench had counted two models as wrong when they read
+        it right. An independent re-read of the photo caught it \D{6}.
+  \item \textbf{A stopwatch broke determinism.} Storing the computing time inside the result made two
+        evaluations of the same input unequal (163/164 tests). The time now lives outside the result \D{18}.
+\end{itemize}
+
+\subsection{Privacy}
+\begin{itemize}
+  \item The engine runs in the browser. Age, canton, health facts and history never go to the server
+        \D{3}. Nothing about the patient is stored; only the screen language and the pharmacy canton persist.
+  \item Three things do leave the device: the booklet photo (to the vision models), the typed question
+        when the local parser is unsure \D{30}, and vaccine ids with a language for the voice \D{39}.
+  \item The QR code on the patient sheet holds vaccine ids and a language only \D{25}.
+  \item API keys are read on the server only and are never returned or logged \D{22,39}.
+  \item Open question for the partner: is a booklet photo sent to a cloud vision model acceptable? Our
+        booklets are fictional or anonymised, and manual entry always works.
+\end{itemize}
+
+% =====================================================================
+\section{Honest limits}\label{sec:limits}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+\toprule
+\textbf{Real today} & \textbf{Simulated, unverified or not done}\\
+\midrule
+Knowledge base built from the official files; 94 rules, every quote checked by code &
+0 rule approved by a human; all cards say ``rule not yet reviewed''\\
+Engine verdicts, dates and traces for 8 vaccines, in the browser &
+Not encoded: pneumococcal risk groups under 65, pertussis in every pregnancy \D{34}\\
+Booklet photos read by two Nebius models (0 silent error on 99 held-out entries) &
+Read time and false-alert targets missed; 12 booklets only; postcode-to-canton not done \D{29}\\
+Question parser with model fallback (one live call measured) &
+The box is not a chat: it adds facts and re-evaluates\\
+Patient sheet on screen, as PDF and behind a QR code \D{25} &
+Explainer texts are drafts; side effects have no source in the pack\\
+Read-aloud route and its tests &
+No real audio generated on the build laptop; time to first audio not measured\\
+Update agent and knowledge-base agent, run on copies &
+Source watcher: no successful live pass; no scheduled run set up\\
+Public address deployed on a Cloudflare Worker \D{41} &
+When recorded, no secret was set there: booklet, model fallback and voice did not work on the public
+address. No rate limit protects the three server routes\\
+German and French screens and answers &
+55 passages translated by us, not reviewed; English and Italian not done\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Also open: several readings wait for the mentors (coverage date before or after the 2027 reform,
+``follow-up doses only'', adult RSV age bands). Where a stricter reading exists we apply it; for RSV we
+follow the newer bulletin and show the other passage.
+
+% =====================================================================
+\section{Conclusions}
+\subsection{What we showed}
+\begin{enumerate}
+  \item \textbf{A deterministic engine can answer the case's questions safely}: 16/16 gold cases, 38/38
+        fields, 0 safety errors, identical digits in German and French, in a few milliseconds.
+  \item \textbf{Citations can be proven, not trusted}: 424 rule citations checked word for word by code,
+        0 issue \D{34}.
+  \item \textbf{Two readers and a comparison remove silent misreadings}: 0 silent error on 99 held-out
+        booklet entries over 4 runs, at the price of too many alerts and a slow read \D{6}.
+\end{enumerate}
+\subsection{The open question}
+What we would do first with \casepartner{} and a pharmacist: have a professional approve the 94 rule rows
+and the patient texts, measure the time per consultation against today's manual search, and test on
+booklets and questions we have never seen.
+
+% ------------------------------------------------------------- References ---
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}
+\bibitem{rudin2019stop} C.~Rudin. Stop explaining black box machine learning models for high stakes
+  decisions and use interpretable models instead. \emph{Nature Machine Intelligence} 1(5):206--215, 2019.
+  doi:10.1038/s42256-019-0048-x.
+\bibitem{pan2023logiclm} L.~Pan, A.~Albalak, X.~Wang, W.~Y.~Wang. Logic-LM: Empowering Large Language Models
+  with Symbolic Solvers for Faithful Logical Reasoning. \emph{Findings of EMNLP}, 2023. arXiv:2305.12295.
+\bibitem{karpas2022mrkl} E.~Karpas, O.~Abend, Y.~Belinkov et al. MRKL Systems: A modular, neuro-symbolic
+  architecture that combines large language models, external knowledge sources and discrete reasoning.
+  2022. arXiv:2205.00445.
+\bibitem{gao2023alce} T.~Gao, H.~Yen, J.~Yu, D.~Chen. Enabling Large Language Models to Generate Text with
+  Citations. \emph{EMNLP}, 2023. arXiv:2305.14627.
+\bibitem{ji2023hallucination} Z.~Ji, N.~Lee, R.~Frieske et al. Survey of Hallucination in Natural Language
+  Generation. \emph{ACM Computing Surveys} 55(12):1--38, 2023. doi:10.1145/3571730.
+\bibitem{lewis2020rag} P.~Lewis, E.~Perez, A.~Piktus et al. Retrieval-Augmented Generation for
+  Knowledge-Intensive NLP Tasks. \emph{NeurIPS}, 2020. arXiv:2005.11401.
+\bibitem{geifman2017selective} Y.~Geifman, R.~El-Yaniv. Selective Classification for Deep Neural Networks.
+  \emph{NeurIPS}, 2017. arXiv:1705.08500.
+\bibitem{madras2018defer} D.~Madras, T.~Pitassi, R.~Zemel. Predict Responsibly: Improving Fairness and
+  Accuracy by Learning to Defer. \emph{NeurIPS}, 2018. arXiv:1711.06664.
+\bibitem{willard2023guided} B.~T.~Willard, R.~Louf. Efficient Guided Generation for Large Language Models.
+  2023. arXiv:2307.09702.
+\bibitem{debenedetti2026camel} E.~Debenedetti, I.~Shumailov, T.~Fan et al. Defeating Prompt Injections by
+  Design. \emph{IEEE SaTML}, pp.~587--618, 2026. arXiv:2503.18813.
+\bibitem{amershi2019guidelines} S.~Amershi et al. Guidelines for Human-AI Interaction. \emph{CHI}, pp.~1--13,
+  2019. doi:10.1145/3290605.3300233.
+\end{thebibliography}
+
+\end{document}

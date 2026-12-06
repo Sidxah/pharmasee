@@ -1,0 +1,30 @@
+[
+  {
+    "id": "F02",
+    "versionOf": "D02",
+    "title": "Document de référence pour les vaccinations prophylactiques",
+    "publisher": "OFSP",
+    "type": "Legal reference document (PDF, 21 p.)",
+    "language": "FR",
+    "dateVersionRaw": "Version du 1er janvier 2027",
+    "versionDate": "2027-01-01",
+    "file": "pipeline/sources/OFSP_OPAS_Art12a_Document_de_reference_Vaccinations_2027-01-01_FR.pdf",
+    "url": "https://www.bag.admin.ch/dam/fr/sd-web/i47oc0NkmKhD/KLV_Art.%2012a_Referenzdokument%20Prophylaktische%20Impfungen%20vom%201.%20Januar%202027.pdf",
+    "usedFor": "Official French version of D02 (same 21 pages). German is the reference version for the case.",
+    "retrievedOn": "2026-12-05"
+  },
+  {
+    "id": "F03",
+    "versionOf": "D03",
+    "title": "Commentaire des modifications de l’OPAS du 9 juin 2026 pour le 1er juillet 2026 et le 1er janvier 2027",
+    "publisher": "OFSP",
+    "type": "Explanatory commentary (PDF, 7 p.)",
+    "language": "FR",
+    "dateVersionRaw": "RO 2026 336 du 24 juin 2026",
+    "versionDate": "2026-06-24",
+    "file": "pipeline/sources/OFSP_Commentaire_modifications_OPAS_2026-07-01_2027-01-01_FR.pdf",
+    "url": "https://www.bag.admin.ch/dam/fr/sd-web/hB7uwEMylr2J/Kommentar%20zu%20den%20%C3%84nderungen%20der%20KLV%20per%201.7.2026%20und%201.1.2027.pdf",
+    "usedFor": "Official French version of D03 (same 7 pages). German is the reference version for the case.",
+    "retrievedOn": "2026-12-05"
+  }
+]

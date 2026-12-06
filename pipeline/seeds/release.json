@@ -1,0 +1,17 @@
+{
+  "knowledgeVersion": "2026-12-05.1",
+  "changeLog": [
+    {
+      "version": "2026-12-05.1",
+      "date": "2026-12-05",
+      "summary": {
+        "de": "Erste Version: kantonale Tabelle (208 Zeilen, 26 Kantone), nationale Regeln 2027, Quellenverzeichnis und erkannte Widersprüche. Noch keine Empfehlungsregeln.",
+        "fr": "Première version : tableau cantonal (208 lignes, 26 cantons), règles nationales 2027, liste des sources et contradictions détectées. Pas encore de règles de recommandation."
+      },
+      "ruleIdsChanged": [],
+      "approvedBy": null,
+      "testsPassed": null,
+      "testsTotal": null
+    }
+  ]
+}
